@@ -115,9 +115,14 @@ export default function App() {
     setFriendLoading(false);
   }, [session?.user?.id]);
 
-  useEffect(() => {
-    if (active === "friends" && session?.user?.id) loadFriends();
-  }, [active, session?.user?.id, loadFriends]);
+    useEffect(() => {
+      if (
+        (active === "friends" || active === "booth") &&
+        session?.user?.id
+      ) {
+        loadFriends();
+      }
+    }, [active, session?.user?.id, loadFriends]);
 
   // Load this user's game invitations and matches.
   const loadGames = useCallback(async () => {
@@ -435,7 +440,7 @@ export default function App() {
         </header>
 
           {active === "booth" ? (
-            <PhotoBooth />
+          <PhotoBooth session={session} friends={friends} />
           ) : active === "games" ? (
           <section className="games-page">
             <div className="games-heading">
