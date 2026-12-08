@@ -1014,3 +1014,294 @@ button {
     padding: 25px 20px;
   }
 }
+
+
+/* =========================
+   MNM GAME ROOM
+========================= */
+
+.games-page {
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 45px 0;
+}
+
+.games-heading {
+  margin-bottom: 30px;
+}
+
+.games-heading h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 42px;
+  font-weight: 500;
+  margin: 12px 0;
+}
+
+.games-heading p,
+.game-panel > p {
+  color: #938981;
+  font-size: 13px;
+}
+
+.game-panel {
+  background: white;
+  border: 1px solid #eee5df;
+  border-radius: 15px;
+  padding: 24px;
+  margin-bottom: 20px;
+}
+
+.game-panel h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-weight: 500;
+  margin: 0 0 8px;
+}
+
+.game-panel > p {
+  margin-bottom: 18px;
+}
+
+.game-challenge-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.game-challenge-row select {
+  flex: 1;
+  min-width: 0;
+  padding: 13px;
+  border: 1px solid #e9e0da;
+  border-radius: 8px;
+  background: white;
+  color: #554943;
+  font: inherit;
+  font-size: 13px;
+}
+
+.game-primary-button,
+.game-decline-button {
+  padding: 11px 17px;
+  border: 0;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.game-primary-button {
+  background: #d98c8c;
+  color: white;
+}
+
+.game-primary-button:hover {
+  background: #c87579;
+}
+
+.game-primary-button:disabled,
+.game-decline-button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.game-decline-button {
+  background: #fff0ee;
+  color: #bd7777;
+}
+
+.game-text-button {
+  border: 0;
+  background: transparent;
+  color: #bd7777;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.game-empty {
+  padding: 15px 0;
+  color: #a3978e;
+  font-size: 12px;
+}
+
+.game-message {
+  padding: 13px 16px;
+  border-radius: 9px;
+  background: #fff0ee;
+  color: #9f6665;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.active-game-top,
+.game-list-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.active-game-top p,
+.game-list-heading p {
+  color: #938981;
+  font-size: 12px;
+}
+
+.game-status-note {
+  margin-top: 20px;
+  padding: 18px;
+  border-radius: 10px;
+  background: #fbf3ee;
+  color: #896b60;
+  font-size: 13px;
+  line-height: 1.7;
+  text-align: center;
+}
+
+.game-invite-actions {
+  display: flex;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 15px;
+}
+
+.game-invite-actions.compact {
+  margin: 0;
+}
+
+.game-turn-banner {
+  margin: 22px 0;
+  padding: 13px;
+  border-radius: 9px;
+  background: #fff0ee;
+  color: #a36e6e;
+  font-size: 13px;
+  text-align: center;
+  font-weight: 700;
+}
+
+.tic-board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  width: min(100%, 360px);
+  margin: 20px auto;
+}
+
+.tic-cell {
+  aspect-ratio: 1;
+  border: 1px solid #f0dfd9;
+  border-radius: 13px;
+  background: #fff9f6;
+  color: #d98787;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(35px, 8vw, 58px);
+  font-weight: 700;
+  transition: .15s;
+}
+
+.tic-cell:not(:disabled):hover {
+  background: #f9e9e8;
+  transform: scale(1.03);
+}
+
+.tic-cell:disabled {
+  cursor: default;
+}
+
+.tic-cell.tic-x {
+  color: #d98787;
+}
+
+.tic-cell.tic-o {
+  color: #8e9dbb;
+}
+
+.game-result {
+  padding: 30px 15px;
+  text-align: center;
+}
+
+.game-result-icon {
+  font-size: 42px;
+}
+
+.game-result h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 26px;
+  font-weight: 500;
+  margin: 12px 0;
+}
+
+.game-result p {
+  color: #938981;
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+.game-list-row {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 15px 0;
+  border-top: 1px solid #f1ebe7;
+}
+
+.game-list-icon {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #f9e9e8;
+  font-size: 20px;
+}
+
+.game-list-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 1;
+  min-width: 0;
+}
+
+.game-list-info strong {
+  color: #554943;
+  font-size: 12px;
+}
+
+.game-list-info span {
+  color: #a3978e;
+  font-size: 11px;
+}
+
+@media (max-width: 650px) {
+  .games-page {
+    padding: 30px 0;
+  }
+
+  .game-panel {
+    padding: 17px;
+  }
+
+  .game-challenge-row {
+    flex-direction: column;
+  }
+
+  .game-challenge-row button {
+    padding: 13px;
+  }
+
+  .active-game-top {
+    align-items: flex-start;
+  }
+
+  .game-list-row {
+    flex-wrap: wrap;
+  }
+
+  .game-invite-actions.compact {
+    width: 100%;
+    padding-left: 53px;
+  }
+}
