@@ -1,6 +1,7 @@
-
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import "./App.css";
+import Auth from "./Auth";
+import { supabase } from "./lib/supabase";
 
 const features = [
   { id: "games", icon: "🎮", title: "Game Room", description: "A little friendly competition.", color: "pink", tag: "PLAY TOGETHER" },
@@ -13,6 +14,38 @@ const features = [
 
 export default function App() {
   const [active, setActive] = useState("home");
+  const [session, setSession] = useState(undefined);
+
+useEffect(() => {
+  if (!supabase) {
+    setSession(null);
+    return;
+  }
+
+  supabase.auth.getSession().then(({ data }) => {
+    setSession(data.session);
+  });
+
+  const { data } = supabase.auth.onAuthStateChange(
+    (_event, newSession) => {
+      setSession(newSession);
+    }
+  );
+
+  return () => data.subscription.unsubscribe();
+}, []);
+
+if (session === undefined) {
+  return <div style={{ padding: 40 }}>Loading MNM...</div>;
+}
+
+if (!session) {
+  return <Auth />;
+}
+
+async function handleLogout() {
+  await supabase.auth.signOut();
+}
 
   const selectedFeature = features.find((item) => item.id === active);
 
@@ -55,6 +88,9 @@ export default function App() {
             <span className="online-dot" />
             <span>Our little corner</span>
             <div className="profile-avatar">♡</div>
+            <button className="logout-button" onClick={handleLogout}>
+              Log out
+            </button>
           </div>
         </header>
 

@@ -568,3 +568,15 @@ button {
     font-size: 8px;
   }
 }
+.logout-button {
+  border: 1px solid #eadbd5;
+  background: white;
+  color: #bd7777;
+  padding: 8px 12px;
+  border-radius: 7px;
+  font-size: 11px;
+}
+
+.logout-button:hover {
+  background: #fff0ee;
+}
