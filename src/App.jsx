@@ -3,6 +3,7 @@ import { useState, useEffect, useCallback } from "react";
 import "./App.css";
 import Auth from "./Auth";
 import { supabase } from "./lib/supabase";
+import PhotoBooth from "./PhotoBooth";
 
 const features = [
   { id: "games", icon: "🎮", title: "Game Room", description: "A little friendly competition.", color: "pink", tag: "PLAY TOGETHER" },
@@ -433,7 +434,9 @@ export default function App() {
           </div>
         </header>
 
-        {active === "games" ? (
+          {active === "booth" ? (
+            <PhotoBooth />
+          ) : active === "games" ? (
           <section className="games-page">
             <div className="games-heading">
               <span className="eyebrow">LET THE FUN BEGIN ✦</span>

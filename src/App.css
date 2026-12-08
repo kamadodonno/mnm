@@ -1305,3 +1305,310 @@ button {
     padding-left: 53px;
   }
 }
+
+
+/* =====================================
+   MNM VISUAL REFRESH — BETTER CONTRAST
+===================================== */
+
+:root {
+  color: #30283b;
+  background: #fffaf7;
+}
+
+body {
+  background: #fffaf7;
+  color: #30283b;
+}
+
+.main-content {
+  background: #fffaf7;
+}
+
+.sidebar {
+  background: #29253b;
+  border-right: 0;
+}
+
+.brand {
+  color: #fff8f5;
+}
+
+.brand-icon,
+.brand-dot {
+  color: #f2a9c4;
+}
+
+.sidebar-label {
+  color: #c5b7d0;
+}
+
+.nav-item {
+  color: #e0d8e8;
+}
+
+.nav-item:hover,
+.nav-item.active {
+  background: #51445e;
+  color: #ffffff;
+}
+
+.sidebar-bottom {
+  background: #3b334d;
+  color: #fff8f5;
+}
+
+.sidebar-bottom p {
+  color: #fff3f0;
+}
+
+.sidebar-bottom > span {
+  color: #e5b9cf;
+}
+
+.topbar {
+  border-bottom-color: #e9ded9;
+}
+
+.breadcrumb {
+  color: #66576d;
+}
+
+.profile {
+  color: #51465c;
+}
+
+.welcome-copy h1,
+.coming-soon h1,
+.friends-heading h1,
+.games-heading h1 {
+  color: #30283b;
+}
+
+.welcome-copy h1 em {
+  color: #b94f83;
+}
+
+.welcome-copy > p,
+.friends-heading p,
+.games-heading p,
+.coming-soon p {
+  color: #665b6c;
+}
+
+.eyebrow,
+.section-kicker {
+  color: #87516f;
+}
+
+.status-section h2 {
+  color: #30283b;
+}
+
+.status-note {
+  color: #87516f;
+}
+
+.feature-card {
+  border: 1px solid #e7d9e3;
+  color: #30283b;
+}
+
+.feature-tag {
+  color: #5c4a61;
+  opacity: 1;
+}
+
+.feature-title {
+  color: #30283b;
+  font-weight: 600;
+}
+
+.feature-description {
+  color: #5d5262;
+}
+
+.pink { background: #f8e3ec; }
+.peach { background: #fbe9d9; }
+.lavender { background: #eae3f6; }
+.mint { background: #e0eee6; }
+.yellow { background: #f6edcf; }
+.blue { background: #e1eaf5; }
+
+.primary-button,
+.game-primary-button {
+  background: #a94779;
+  color: #ffffff;
+}
+
+.primary-button:hover,
+.game-primary-button:hover {
+  background: #87345f;
+}
+
+.feature-card:hover {
+  border-color: #c98bad;
+  box-shadow: 0 12px 25px #49334d18;
+}
+
+.footer {
+  color: #675b6b;
+  border-top-color: #e9ded9;
+}
+
+.bottom-note p {
+  color: #66576d;
+}
+
+/* FRIENDS PAGE */
+
+.friend-panel,
+.game-panel {
+  background: #ffffff;
+  border-color: #e8dce5;
+  box-shadow: 0 5px 18px #392b3d08;
+}
+
+.friend-panel h2,
+.game-panel h2 {
+  color: #30283b;
+}
+
+.friend-panel > p,
+.game-panel > p,
+.friend-empty,
+.game-empty {
+  color: #665b6c;
+}
+
+.friend-info strong,
+.game-list-info strong {
+  color: #30283b;
+}
+
+.friend-info span,
+.friend-info small,
+.game-list-info span {
+  color: #665b6c;
+}
+
+.friend-action {
+  background: #a94779;
+  color: white;
+}
+
+.friend-secondary {
+  color: #57475e;
+  border-color: #ded0df;
+}
+
+.friend-remove {
+  background: #fff0f1;
+  color: #a1324c;
+  border-color: #e8bfc9;
+}
+
+.friend-message,
+.game-message {
+  background: #f5e8f1;
+  color: #63385d;
+}
+
+.friend-search input,
+.friend-modal input {
+  color: #30283b;
+  background: #fffdfb;
+}
+
+.friend-search input::placeholder,
+.friend-modal input::placeholder {
+  color: #807486;
+}
+
+.friend-refresh,
+.game-text-button {
+  color: #87345f;
+}
+
+.friend-modal h2 {
+  color: #30283b;
+}
+
+.friend-modal p,
+.friend-modal label {
+  color: #665b6c;
+}
+
+/* GAME ROOM */
+
+.game-turn-banner {
+  background: #f4e7f1;
+  color: #63385d;
+}
+
+.game-status-note {
+  background: #f7edf3;
+  color: #563c58;
+}
+
+.tic-board {
+  gap: 12px;
+  max-width: 390px;
+  padding: 12px;
+  border-radius: 20px;
+  background: #f2e9f0;
+}
+
+.tic-cell {
+  border: 2px solid #e4d4e3;
+  border-radius: 16px;
+  background: #fffdfb;
+  box-shadow: 0 3px 8px #30283b0c;
+}
+
+.tic-cell:not(:disabled):hover {
+  background: #f9e8f0;
+  border-color: #c77aa4;
+  transform: scale(1.04);
+}
+
+.tic-cell.tic-x {
+  color: #a94779;
+}
+
+.tic-cell.tic-o {
+  color: #6254a1;
+}
+
+.game-result h3 {
+  color: #30283b;
+}
+
+.game-result p {
+  color: #665b6c;
+}
+
+.game-list-icon {
+  background: #f4e7f1;
+}
+
+.game-panel,
+.friend-panel {
+  border-radius: 18px;
+}
+
+@media (max-width: 650px) {
+  .sidebar {
+    background: #29253b;
+  }
+
+  .nav-item {
+    color: #e0d8e8;
+  }
+
+  .nav-item:hover,
+  .nav-item.active {
+    background: #51445e;
+    color: white;
+  }
+}
