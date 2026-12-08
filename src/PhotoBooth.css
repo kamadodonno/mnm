@@ -380,3 +380,213 @@
   .studio-cameras { grid-template-columns: 1fr; }
   .studio-options button { flex: 1 1 100%; }
 }
+
+.studio-exit-btn {
+  margin-bottom: 20px;
+}
+
+.studio-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 9999;
+}
+
+.studio-modal {
+  width: 100%;
+  max-width: 400px;
+  background: white;
+  color: #222;
+  border-radius: 18px;
+  padding: 28px;
+  text-align: left;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+}
+
+.studio-modal-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.studio-modal-actions button {
+  flex: 1;
+  padding: 12px;
+  border: 0;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.studio-stay-btn {
+  background: #eee;
+  color: #222;
+}
+
+.studio-leave-btn {
+  background: #dc3545;
+  color: white;
+}
+
+.studio-exit-btn {
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: 18px;
+  padding: 10px 16px;
+  border: 1px solid #eadde5;
+  border-radius: 12px;
+  background: white;
+  color: #80536d;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.studio-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(30, 20, 35, 0.6);
+  backdrop-filter: blur(5px);
+}
+
+.studio-modal {
+  width: 100%;
+  max-width: 410px;
+  padding: 30px;
+  border-radius: 22px;
+  background: #fffafd;
+  color: #332633;
+  text-align: center;
+  box-shadow: 0 20px 70px rgba(0, 0, 0, 0.25);
+}
+
+.studio-modal-icon {
+  font-size: 36px;
+  color: #c45c91;
+}
+
+.studio-modal h2 {
+  margin: 12px 0;
+}
+
+.studio-modal p {
+  color: #786b78;
+  line-height: 1.6;
+}
+
+.studio-modal-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.studio-modal-actions button {
+  flex: 1;
+  padding: 13px;
+  border: 0;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+/* Exit Photobooth button */
+.studio-exit-btn {
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: 18px;
+  padding: 10px 16px;
+  border: 1px solid #eadde5;
+  border-radius: 12px;
+  background: white;
+  color: #80536d;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.2s ease;
+}
+
+.studio-exit-btn:hover {
+  background: #f9edf4;
+}
+
+/* Confirmation popup background */
+.studio-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(30, 20, 35, 0.6);
+  backdrop-filter: blur(5px);
+}
+
+/* Popup card */
+.studio-modal {
+  width: 100%;
+  max-width: 410px;
+  padding: 30px;
+  border-radius: 22px;
+  background: #fffafd;
+  color: #332633;
+  text-align: center;
+  box-shadow: 0 20px 70px rgba(0, 0, 0, 0.25);
+}
+
+.studio-modal-icon {
+  font-size: 36px;
+  color: #c45c91;
+}
+
+.studio-modal h2 {
+  margin: 12px 0;
+}
+
+.studio-modal p {
+  color: #786b78;
+  line-height: 1.6;
+}
+
+/* Popup buttons */
+.studio-modal-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.studio-modal-actions button {
+  flex: 1;
+  padding: 13px;
+  border: 0;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.studio-stay-btn {
+  background: #f2e8ef;
+  color: #70475f;
+}
+
+.studio-leave-btn {
+  background: #d94c70;
+  color: white;
+}
+
+@media (max-width: 480px) {
+  .studio-modal {
+    padding: 24px 18px;
+  }
+
+  .studio-modal-actions {
+    gap: 8px;
+  }
+}

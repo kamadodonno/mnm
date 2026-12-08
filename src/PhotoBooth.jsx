@@ -10,7 +10,7 @@ const FILTERS = [
 ];
 const wait = (ms) => new Promise(r => setTimeout(r, ms));
 
-export default function PhotoStudio({ session, friends = [] }) {
+export default function PhotoStudio({ session, friends = [], onExit }) {
 const [sessionId, setSessionId] = useState(() => {
   const match = window.location.hash.match(/^#\/photobooth\/([^/]+)/);
   return match ? match[1] : null;
@@ -52,8 +52,28 @@ useEffect(() => {
   const [caption, setCaption] = useState("");
   const [drawMode, setDrawMode] = useState(false);
   const [customBackground, setCustomBackground] = useState(null);
+    const [showLeaveConfirm, setShowLeaveConfirm] = useState(false);
 
   const userId = session?.user?.id;
+function leavePhotobooth() {
+  // Stop your camera
+  localStream.current?.getTracks().forEach(track => track.stop());
+  localStream.current = null;
+
+  // Close live camera connection
+  peer.current?.close();
+  peer.current = null;
+
+  // Remove the realtime connection
+  if (channel.current) {
+    supabase.removeChannel(channel.current);
+    channel.current = null;
+  }
+
+  // Return to MNM home
+  window.location.hash = "";
+  onExit?.();
+}
 
   const loadRoom = useCallback(async () => {
     if (!sessionId || !supabase) return;
@@ -316,7 +336,14 @@ useEffect(() => {
 
   if (!sessionId) return (
     <main className="studio-page">
-      <header className="studio-heading"><span>MNМ CREATIVE STUDIO</span><h1>Let's make a memory.</h1><p>Invite your friend, choose your print and start snapping.</p></header>
+      <header className="studio-heading">
+        <button
+            className="studio-exit-btn"
+            onClick={() => setShowLeaveConfirm(true)}
+            >
+            ← Exit Photobooth
+        </button>
+        <span>MNМ CREATIVE STUDIO</span><h1>Let's make a memory.</h1><p>Invite your friend, choose your print and start snapping.</p></header>
       <section className="studio-panel studio-setup">
         <label>Invite a friend</label>
         <select value={friendName} onChange={e=>setFriendName(e.target.value)}>
@@ -344,7 +371,40 @@ useEffect(() => {
         <p className="studio-note">Only an accepted MNM friend can be invited. Your friend receives the private session link from you.</p>
       </section>
       {message && <p className="studio-message">{message}</p>}
-    </main>
+    {showLeaveConfirm && (
+  <div className="studio-modal-backdrop">
+    <section
+      className="studio-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="leave-title"
+    >
+      <span className="studio-modal-icon">♡</span>
+      <h2 id="leave-title">Leave the Photobooth?</h2>
+      <p>
+        Do you really want to leave? You can come back to this
+        session later using its link.
+      </p>
+
+      <div className="studio-modal-actions">
+        <button
+          className="studio-stay-btn"
+          onClick={() => setShowLeaveConfirm(false)}
+        >
+          Stay
+        </button>
+
+        <button
+          className="studio-leave-btn"
+          onClick={leavePhotobooth}
+        >
+          Leave
+        </button>
+      </div>
+    </section>
+  </div>
+)}
+</main>
   );
 
   return (
@@ -401,6 +461,67 @@ useEffect(() => {
           <p className="studio-note">Select frames and download. Sticker/text/drawing tools are starter editing controls; full drag/resize/undo and face-anchored AR effects are future enhancements.</p>
         </section>
       </div>
+      {showLeaveConfirm && (
+  <div className="studio-modal-backdrop">
+    <section
+      className="studio-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="leave-title"
+    >
+      <span className="studio-modal-icon">♡</span>
+      <h2 id="leave-title">Leave the Photobooth?</h2>
+      <p>
+        Do you really want to leave? You can come back to this
+        session later using its link.
+      </p>
+
+      <div className="studio-modal-actions">
+        <button
+          className="studio-stay-btn"
+          onClick={() => setShowLeaveConfirm(false)}
+        >
+          Stay
+        </button>
+
+        <button
+          className="studio-leave-btn"
+          onClick={leavePhotobooth}
+        >
+          Leave
+        </button>
+      </div>
+    </section>
+  </div>
+)}
     </main>
   );
+  {showLeaveConfirm && (
+  <div className="studio-modal-backdrop">
+    <div className="studio-modal">
+      <h2>Leave the Photobooth?</h2>
+      <p>
+        Are you sure you want to leave? Your current session may still be active.
+      </p>
+
+      <div className="studio-modal-actions">
+        <button
+          className="studio-stay-btn"
+          onClick={() => setShowLeaveConfirm(false)}
+        >
+          Stay
+        </button>
+
+        <button
+          className="studio-leave-btn"
+          onClick={() => {
+            window.location.hash = "";
+          }}
+        >
+          Leave
+        </button>
+      </div>
+    </div>
+  </div>
+)}
 }

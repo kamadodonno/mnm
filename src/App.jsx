@@ -440,7 +440,11 @@ export default function App() {
         </header>
 
           {active === "booth" ? (
-          <PhotoBooth session={session} friends={friends} />
+          <PhotoBooth
+            session={session}
+            friends={friends}
+            onExit={() => setActive("home")}
+          />
           ) : active === "games" ? (
           <section className="games-page">
             <div className="games-heading">
