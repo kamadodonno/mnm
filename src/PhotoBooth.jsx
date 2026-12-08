@@ -97,18 +97,39 @@ function leavePhotobooth() {
     setPaperColour(data.paper_colour);
   }, [sessionId]);
 
-  const loadPhotos = useCallback(async () => {
-    if (!sessionId) return;
-    const { data, error } = await supabase.from("mnm_photo_photos")
-      .select("*").eq("session_id", sessionId).order("created_at");
-    if (error) { setMessage(error.message); return; }
-    const hydrated = await Promise.all((data || []).map(async p => {
-      const { data: signed } = await supabase.storage.from("mnm-photo-assets")
-        .createSignedUrl(p.storage_path, 3600);
-      return { ...p, url: signed?.signedUrl };
-    }));
-    setPhotos(hydrated);
-  }, [sessionId]);
+
+const loadPhotos = useCallback(async () => {
+  if (!sessionId) return;
+
+  const { data, error } = await supabase
+    .from("mnm_photo_photos")
+    .select("*")
+    .eq("session_id", sessionId)
+    .order("created_at");
+
+  if (error) {
+    setMessage(`Could not load photos: ${error.message}`);
+    return;
+  }
+
+  const hydrated = await Promise.all(
+    (data || []).map(async (photo) => {
+      const { data: signed, error: signedError } = await supabase.storage
+        .from("mnm-photo-assets")
+        .createSignedUrl(photo.storage_path, 3600);
+
+      if (signedError) {
+        console.error("Photo URL error:", signedError);
+        return { ...photo, url: null };
+      }
+
+      return { ...photo, url: signed?.signedUrl || null };
+    })
+  );
+
+  setPhotos(hydrated);
+}, [sessionId]);
+
 
   useEffect(() => { loadRoom(); loadPhotos(); }, [loadRoom, loadPhotos]);
 
@@ -121,9 +142,28 @@ function leavePhotobooth() {
         if (payload.from === userId) return;
         await handleSignal(payload);
       })
-      .on("broadcast", { event: "capture" }, async ({ payload }) => {
-        if (payload.from !== userId) setCountdown(String(payload.at || "CAPTURE"));
-      })
+
+.on("broadcast", { event: "capture" }, async ({ payload }) => {
+  if (payload.from === userId) return;
+
+  if (payload.at === "SNAP") {
+    setCountdown("📸");
+    setBusy(true);
+
+    try {
+      await takeOne();
+      setMessage("Your photo was captured and shared! ♡");
+    } catch (error) {
+      setMessage(`Photo capture failed: ${error.message}`);
+    } finally {
+      setCountdown("");
+      setBusy(false);
+    }
+  } else {
+    setCountdown(String(payload.at || ""));
+  }
+})
+
       .subscribe();
     channel.current = ch;
     return () => { supabase.removeChannel(ch); };
@@ -226,24 +266,75 @@ function leavePhotobooth() {
     return c.toDataURL("image/jpeg", .9);
   }
 
-  async function saveDataUrl(dataUrl, shot) {
-    const blob = await (await fetch(dataUrl)).blob();
-    const path = `${userId}/${sessionId}/${crypto.randomUUID()}.jpg`;
-    const { error: uploadError } = await supabase.storage.from("mnm-photo-assets").upload(path, blob, { contentType: "image/jpeg" });
-    if (uploadError) throw uploadError;
-    const { error } = await supabase.from("mnm_photo_photos").insert({
-      session_id: sessionId, user_id: userId, storage_path: path, shot_number: shot
-    });
-    if (error) throw error;
+
+async function saveDataUrl(dataUrl, shot) {
+  if (!dataUrl || !dataUrl.startsWith("data:image/")) {
+    throw new Error("The camera did not produce a valid image.");
   }
 
-  async function takeOne() {
-    if (!liveReady) await startCamera();
-    const data = captureFrame(videoRef.current);
-    if (!data) throw new Error("Camera is not ready yet.");
-    await saveDataUrl(data, photos.filter(p => p.user_id === userId).length + 1);
-    await loadPhotos();
+  const blob = await (await fetch(dataUrl)).blob();
+
+  if (!blob.size) {
+    throw new Error("The captured image is empty.");
   }
+
+  const path = `${userId}/${sessionId}/${crypto.randomUUID()}.jpg`;
+
+  const { error: uploadError } = await supabase.storage
+    .from("mnm-photo-assets")
+    .upload(path, blob, { contentType: "image/jpeg" });
+
+  if (uploadError) throw uploadError;
+
+  const { error } = await supabase.from("mnm_photo_photos").insert({
+    session_id: sessionId,
+    user_id: userId,
+    storage_path: path,
+    shot_number: shot
+  });
+
+  if (error) {
+    await supabase.storage.from("mnm-photo-assets").remove([path]);
+    throw error;
+  }
+}
+
+
+
+async function takeOne() {
+  const video = videoRef.current;
+
+  if (!video) {
+    throw new Error("Camera preview is not available.");
+  }
+
+  if (!localStream.current) {
+    await startCamera(video);
+  }
+
+  if (video.readyState < 2 || !video.videoWidth) {
+    await new Promise((resolve) => {
+      const timeout = setTimeout(resolve, 4000);
+
+      video.addEventListener("loadeddata", () => {
+        clearTimeout(timeout);
+        resolve();
+      }, { once: true });
+    });
+  }
+
+  const data = captureFrame(video);
+
+  if (!data) {
+    throw new Error("Camera is not ready. Please enable your camera and try again.");
+  }
+
+  const nextShot = photos.filter(p => p.user_id === userId).length + 1;
+
+  await saveDataUrl(data, nextShot);
+  await loadPhotos();
+}
+
 
   async function takeSequence() {
     if (busy) return;
@@ -259,23 +350,49 @@ function leavePhotobooth() {
     setCountdown(""); setBusy(false);
   }
 
-  async function liveCapture() {
-    if (!liveReady || !remoteReady) {
-      setMessage("Both cameras must be connected before live capture.");
-      return;
-    }
-    setBusy(true);
+
+async function liveCapture() {
+  if (!liveReady || !remoteReady) {
+    setMessage("Both cameras must be connected before live capture.");
+    return;
+  }
+
+  setBusy(true);
+  setMessage("");
+
+  try {
     for (let n = 3; n > 0; n--) {
       setCountdown(String(n));
-      await channel.current?.send({ type: "broadcast", event: "capture", payload: { from: userId, at: String(n) } });
+
+      await channel.current?.send({
+        type: "broadcast",
+        event: "capture",
+        payload: { from: userId, at: String(n) }
+      });
+
       await wait(1000);
     }
+
+    // Tell the other phone to capture its own camera.
+    await channel.current?.send({
+      type: "broadcast",
+      event: "capture",
+      payload: { from: userId, at: "SNAP" }
+    });
+
+    // Capture this phone's camera too.
     setCountdown("📸");
     await takeOne();
-    // The other participant's local countdown handler also captures when it receives CAPTURE.
+
+    setMessage("Both phones have been asked to capture! ♡");
+  } catch (error) {
+    setMessage(`Capture failed: ${error.message}`);
+  } finally {
     setCountdown("");
     setBusy(false);
   }
+}
+
 
   async function uploadPattern(file) {
     if (!file || !sessionId) return;
@@ -427,7 +544,12 @@ function leavePhotobooth() {
           <p>{selected.length} selected · choose up to {targetCount}</p>
           <div className="studio-gallery">
             {photos.map(p=><button key={p.id} className={selected.includes(p.id)?"photo-choice picked":"photo-choice"} onClick={()=>toggleSelected(p.id)}>
-              <img src={p.url} alt="Captured photo"/><span>{selected.includes(p.id)?"✓ Selected":"Select photo"}</span>
+              {p.url ? (
+                <img src={p.url} alt="Captured photo" />
+                ) : (
+                <span className="photo-unavailable">Image unavailable — check storage permissions</span>
+                )}
+        <span>{selected.includes(p.id)?"✓ Selected":"Select photo"}</span>
             </button>)}
           </div>
           <div className="studio-options">
