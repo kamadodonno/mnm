@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 // No React Router required
 import { supabase } from "./lib/supabase";
 import "./PhotoStudio.css";
+import "./PhotoBooth.css";
 
 const FILTERS = [
   ["Original", "none"], ["Warm", "sepia(.25) saturate(1.2)"],
@@ -118,10 +119,11 @@ const loadPhotos = useCallback(async () => {
         .from("mnm-photo-assets")
         .createSignedUrl(photo.storage_path, 3600);
 
-      if (signedError) {
-        console.error("Photo URL error:", signedError);
-        return { ...photo, url: null };
-      }
+if (signedError) {
+  console.error("Photo URL error:", signedError);
+  setMessage(`Could not open photo: ${signedError.message}`);
+  return { ...photo, url: null };
+}
 
       return { ...photo, url: signed?.signedUrl || null };
     })
