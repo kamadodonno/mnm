@@ -18,7 +18,7 @@ export default function Auth() {
     setMessage('')
 
     if (!supabase) {
-      setMessage('Supabase is not configured. Check your environment variables.')
+      setMessage('Supabase is not configured.')
       return
     }
 
@@ -26,10 +26,6 @@ export default function Auth() {
 
     try {
       if (mode === 'signup') {
-        if (!inviteCode.trim()) {
-          throw new Error('Please enter your invitation code.')
-        }
-
         const { data, error } = await supabase.auth.signUp({
           email,
           password,
@@ -45,11 +41,11 @@ export default function Auth() {
 
         if (error) throw error
 
-        if (data.session) {
-          setMessage('Welcome to MNM! Your account has been created.')
-        } else {
-          setMessage('Account created! Please confirm your email to join MNM.')
-        }
+        setMessage(
+          data.session
+            ? 'Welcome to MNM! Your account has been created.'
+            : 'Account created! Please confirm your email.'
+        )
       } else {
         const { error } = await supabase.auth.signInWithPassword({
           email,
@@ -77,7 +73,7 @@ export default function Auth() {
 
         <p className="auth-description">
           {mode === 'signup'
-            ? 'MNM is private. You need an invitation to join our little world.'
+            ? 'Create your account and find your people.'
             : 'Come back to your little corner of the internet.'}
         </p>
 
@@ -89,7 +85,6 @@ export default function Auth() {
           >
             Sign up
           </button>
-
           <button
             type="button"
             className={mode === 'login' ? 'selected' : ''}
@@ -106,7 +101,7 @@ export default function Auth() {
               <input
                 id="displayName"
                 value={displayName}
-                onChange={(e) => setDisplayName(e.target.value)}
+                onChange={e => setDisplayName(e.target.value)}
                 placeholder="e.g. Alex"
                 required
               />
@@ -115,21 +110,22 @@ export default function Auth() {
               <input
                 id="username"
                 value={username}
-                onChange={(e) => setUsername(e.target.value)}
+                onChange={e => setUsername(e.target.value)}
                 placeholder="e.g. alex123"
                 pattern="[A-Za-z0-9_]{3,20}"
                 title="Use 3–20 letters, numbers or underscores."
                 required
               />
 
-              <label htmlFor="inviteCode">Invitation code</label>
+              <label htmlFor="inviteCode">
+                Invitation code <span>(optional)</span>
+              </label>
               <input
                 id="inviteCode"
                 value={inviteCode}
-                onChange={(e) => setInviteCode(e.target.value.toUpperCase())}
-                placeholder="Enter your private invite code"
+                onChange={e => setInviteCode(e.target.value.toUpperCase())}
+                placeholder="You can also join friends later"
                 autoComplete="off"
-                required
               />
             </>
           )}
@@ -139,7 +135,7 @@ export default function Auth() {
             id="email"
             type="email"
             value={email}
-            onChange={(e) => setEmail(e.target.value)}
+            onChange={e => setEmail(e.target.value)}
             placeholder="you@example.com"
             required
           />
@@ -149,7 +145,7 @@ export default function Auth() {
             id="password"
             type="password"
             value={password}
-            onChange={(e) => setPassword(e.target.value)}
+            onChange={e => setPassword(e.target.value)}
             placeholder="At least 8 characters"
             minLength={8}
             required
@@ -159,7 +155,7 @@ export default function Auth() {
             {loading
               ? 'Please wait...'
               : mode === 'signup'
-                ? 'Join our little world ♡'
+                ? 'Create my account ♡'
                 : 'Log in ♡'}
           </button>
         </form>
@@ -167,7 +163,7 @@ export default function Auth() {
         {message && <p className="auth-message" role="status">{message}</p>}
 
         <p className="auth-footer">
-          A private little place, made for two. ♡
+          A little place for friendship, wherever you are. ♡
         </p>
       </section>
     </main>
