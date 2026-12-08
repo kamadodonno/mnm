@@ -9,6 +9,7 @@ export default function Auth() {
   const [password, setPassword] = useState('')
   const [username, setUsername] = useState('')
   const [displayName, setDisplayName] = useState('')
+  const [inviteCode, setInviteCode] = useState('')
   const [message, setMessage] = useState('')
   const [loading, setLoading] = useState(false)
 
@@ -17,7 +18,7 @@ export default function Auth() {
     setMessage('')
 
     if (!supabase) {
-      setMessage('Supabase is not configured. Please check your environment variables.')
+      setMessage('Supabase is not configured. Check your environment variables.')
       return
     }
 
@@ -25,6 +26,10 @@ export default function Auth() {
 
     try {
       if (mode === 'signup') {
+        if (!inviteCode.trim()) {
+          throw new Error('Please enter your invitation code.')
+        }
+
         const { data, error } = await supabase.auth.signUp({
           email,
           password,
@@ -33,6 +38,7 @@ export default function Auth() {
             data: {
               username: username.trim().toLowerCase(),
               display_name: displayName.trim(),
+              invite_code: inviteCode.trim().toUpperCase(),
             },
           },
         })
@@ -40,9 +46,9 @@ export default function Auth() {
         if (error) throw error
 
         if (data.session) {
-          setMessage('Account created! You are now signed in.')
+          setMessage('Welcome to MNM! Your account has been created.')
         } else {
-          setMessage('Account created! Please check your email to confirm your account.')
+          setMessage('Account created! Please confirm your email to join MNM.')
         }
       } else {
         const { error } = await supabase.auth.signInWithPassword({
@@ -66,10 +72,12 @@ export default function Auth() {
         <a className="auth-brand" href="/mnm/">♡ mnm<span>.</span></a>
 
         <span className="auth-eyebrow">YOUR LITTLE WORLD, TOGETHER</span>
+
         <h1>{mode === 'signup' ? 'A space for us.' : 'Welcome back.'}</h1>
+
         <p className="auth-description">
           {mode === 'signup'
-            ? 'Create your account and start making memories together.'
+            ? 'MNM is private. You need an invitation to join our little world.'
             : 'Come back to your little corner of the internet.'}
         </p>
 
@@ -81,6 +89,7 @@ export default function Auth() {
           >
             Sign up
           </button>
+
           <button
             type="button"
             className={mode === 'login' ? 'selected' : ''}
@@ -112,6 +121,16 @@ export default function Auth() {
                 title="Use 3–20 letters, numbers or underscores."
                 required
               />
+
+              <label htmlFor="inviteCode">Invitation code</label>
+              <input
+                id="inviteCode"
+                value={inviteCode}
+                onChange={(e) => setInviteCode(e.target.value.toUpperCase())}
+                placeholder="Enter your private invite code"
+                autoComplete="off"
+                required
+              />
             </>
           )}
 
@@ -137,15 +156,20 @@ export default function Auth() {
           />
 
           <button className="auth-submit" type="submit" disabled={loading}>
-            {loading ? 'Please wait...' : mode === 'signup' ? 'Create account ♡' : 'Log in ♡'}
+            {loading
+              ? 'Please wait...'
+              : mode === 'signup'
+                ? 'Join our little world ♡'
+                : 'Log in ♡'}
           </button>
         </form>
 
         {message && <p className="auth-message" role="status">{message}</p>}
 
-        <p className="auth-footer">A little place for the people who matter. ♡</p>
+        <p className="auth-footer">
+          A private little place, made for two. ♡
+        </p>
       </section>
     </main>
   )
 }
-git
