@@ -337,12 +337,7 @@ function leavePhotobooth() {
   if (!sessionId) return (
     <main className="studio-page">
       <header className="studio-heading">
-        <button
-            className="studio-exit-btn"
-            onClick={() => setShowLeaveConfirm(true)}
-            >
-            ← Exit Photobooth
-        </button>
+
         <span>MNМ CREATIVE STUDIO</span><h1>Let's make a memory.</h1><p>Invite your friend, choose your print and start snapping.</p></header>
       <section className="studio-panel studio-setup">
         <label>Invite a friend</label>
@@ -371,47 +366,32 @@ function leavePhotobooth() {
         <p className="studio-note">Only an accepted MNM friend can be invited. Your friend receives the private session link from you.</p>
       </section>
       {message && <p className="studio-message">{message}</p>}
-    {showLeaveConfirm && (
-  <div className="studio-modal-backdrop">
-    <section
-      className="studio-modal"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="leave-title"
-    >
-      <span className="studio-modal-icon">♡</span>
-      <h2 id="leave-title">Leave the Photobooth?</h2>
-      <p>
-        Do you really want to leave? You can come back to this
-        session later using its link.
-      </p>
-
-      <div className="studio-modal-actions">
-        <button
-          className="studio-stay-btn"
-          onClick={() => setShowLeaveConfirm(false)}
-        >
-          Stay
-        </button>
-
-        <button
-          className="studio-leave-btn"
-          onClick={leavePhotobooth}
-        >
-          Leave
-        </button>
-      </div>
-    </section>
-  </div>
-)}
 </main>
   );
 
   return (
     <main className="studio-page">
-      <header className="studio-heading"><span>PRIVATE PHOTO SESSION</span><h1>Our photo studio</h1><p>Share this room link with your invited friend.</p>
-        <button className="studio-secondary" onClick={()=>navigator.clipboard.writeText(location.href)}>Copy session link</button>
-      </header>
+        <header className="studio-heading">
+        <span>PRIVATE PHOTO SESSION</span>
+        <h1>Our photo studio</h1>
+        <p>Share this room link with your invited friend.</p>
+
+        <div className="studio-header-actions">
+            <button
+            className="studio-secondary"
+            onClick={() => navigator.clipboard.writeText(location.href)}
+            >
+            Copy session link
+            </button>
+
+            <button
+            className="studio-exit-btn"
+            onClick={() => setShowLeaveConfirm(true)}
+            >
+            ← Exit Photobooth
+            </button>
+        </div>
+        </header>
       {message && <p className="studio-message">{message}</p>}
       <div className="studio-workspace">
         <section className="studio-panel">
@@ -496,32 +476,4 @@ function leavePhotobooth() {
 )}
     </main>
   );
-  {showLeaveConfirm && (
-  <div className="studio-modal-backdrop">
-    <div className="studio-modal">
-      <h2>Leave the Photobooth?</h2>
-      <p>
-        Are you sure you want to leave? Your current session may still be active.
-      </p>
-
-      <div className="studio-modal-actions">
-        <button
-          className="studio-stay-btn"
-          onClick={() => setShowLeaveConfirm(false)}
-        >
-          Stay
-        </button>
-
-        <button
-          className="studio-leave-btn"
-          onClick={() => {
-            window.location.hash = "";
-          }}
-        >
-          Leave
-        </button>
-      </div>
-    </div>
-  </div>
-)}
 }
