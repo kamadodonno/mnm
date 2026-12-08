@@ -55,16 +55,19 @@ useEffect(() => {
     const [showLeaveConfirm, setShowLeaveConfirm] = useState(false);
 
   const userId = session?.user?.id;
+
 function leavePhotobooth() {
-  // Stop your camera
+  setShowLeaveConfirm(false);
+
+  // Stop the local camera
   localStream.current?.getTracks().forEach(track => track.stop());
   localStream.current = null;
 
-  // Close live camera connection
+  // Close the live camera connection
   peer.current?.close();
   peer.current = null;
 
-  // Remove the realtime connection
+  // Disconnect the session's realtime channel
   if (channel.current) {
     supabase.removeChannel(channel.current);
     channel.current = null;
